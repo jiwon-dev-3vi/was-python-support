@@ -1,0 +1,21 @@
+services:
+  mariadb:
+    image: mariadb:11.4
+    container_name: was-python-support-db
+    ports:
+      - "33062:3306"
+    environment:
+      MARIADB_DATABASE: support
+      MARIADB_USER: support_admin
+      MARIADB_PASSWORD: support_pw_2026
+      MARIADB_ROOT_PASSWORD: root_pw_2026
+    volumes:
+      - support_mariadb_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  support_mariadb_data:
